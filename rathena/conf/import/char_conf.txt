@@ -1,8 +1,0 @@
-//--------------------------------------------------------------
-// ZAHARRA RO 5.0 — char-server overrides
-// (conf/char_athena.conf: import: conf/import/char_conf.txt)
-//--------------------------------------------------------------
-
-// กติกา: เมืองหลวงคือมอร็อค — จุดเกิดเริ่มต้นของตัวละครใหม่
-start_point: morocc,156,97
-start_point_pre: morocc,156,97
