@@ -1,0 +1,11 @@
+// Battle / rate overrides (Midgard RO)
+// rAthena treats 100 as 1x, so 5000 = 50x. These match the rates shown on the website.
+
+base_exp_rate: 5000
+job_exp_rate: 5000
+
+item_rate_common: 300
+item_rate_equip: 300
+item_rate_heal: 300
+item_rate_use: 300
+item_rate_card: 150

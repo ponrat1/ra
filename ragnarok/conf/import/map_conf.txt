@@ -1,0 +1,9 @@
+// Map server overrides (Midgard RO)
+
+// Where the map-server finds the char-server (Docker service name).
+char_ip: ro-char
+char_port: 6121
+
+// Advertised to clients.
+map_ip: ro-map
+map_port: 5121

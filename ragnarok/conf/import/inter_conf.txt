@@ -1,0 +1,39 @@
+// Inter-server (SQL) overrides (Midgard RO)
+// Every rAthena process talks to the same MariaDB service.
+
+login_server_ip: ro-db
+login_server_port: 3306
+login_server_id: ragnarok
+login_server_pw: ragnarok_pw
+login_server_db: ragnarok
+
+ipban_db_ip: ro-db
+ipban_db_port: 3306
+ipban_db_id: ragnarok
+ipban_db_pw: ragnarok_pw
+ipban_db_db: ragnarok
+
+char_server_ip: ro-db
+char_server_port: 3306
+char_server_id: ragnarok
+char_server_pw: ragnarok_pw
+char_server_db: ragnarok
+
+map_server_ip: ro-db
+map_server_port: 3306
+map_server_id: ragnarok
+map_server_pw: ragnarok_pw
+map_server_db: ragnarok
+
+web_server_ip: ro-db
+web_server_port: 3306
+web_server_id: ragnarok
+web_server_pw: ragnarok_pw
+web_server_db: ragnarok
+
+log_db_ip: ro-db
+log_db_port: 3306
+log_db_id: ragnarok
+log_db_pw: ragnarok_pw
+log_db_db: ragnarok
+log_login_db: loginlog

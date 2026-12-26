@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #08060f;
+  --color-ink-2: #0d0a1c;
+  --color-panel: #14102a;
+  --color-panel-2: #1b1636;
+  --color-gold: #e9b949;
+  --color-gold-soft: #f7e3a8;
+  --color-ember: #d9542f;
+  --color-crimson: #8f1f2f;
+  --color-mist: #a99fc4;
+  --font-display: "Cinzel", "Kanit", serif;
+  --font-body: "Kanit", "Noto Sans Thai", system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(900px 520px at 12% -12%, rgba(233, 185, 73, 0.12), transparent 62%),
+    radial-gradient(760px 520px at 92% -4%, rgba(143, 31, 47, 0.32), transparent 66%);
+  background-attachment: fixed;
+  color: #efe8da;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+::selection {
+  background: rgba(233, 185, 73, 0.35);
+}
+
+.card {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(233, 185, 73, 0.16);
+  background-image: linear-gradient(180deg, rgba(27, 22, 54, 0.92), rgba(13, 10, 28, 0.94));
+  box-shadow: 0 22px 48px -30px rgba(0, 0, 0, 0.95);
+}
+
+.card-hover {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(233, 185, 73, 0.42);
+  box-shadow: 0 26px 52px -28px rgba(0, 0, 0, 0.95);
+}
+
+.gold-rule {
+  height: 1px;
+  background-image: linear-gradient(90deg, transparent, rgba(233, 185, 73, 0.55), transparent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.25rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, background-color 0.16s ease;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  background-image: linear-gradient(180deg, #f3cd68, #d9a52f);
+  color: #241a06;
+  box-shadow: 0 12px 26px -14px rgba(233, 185, 73, 0.85);
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(233, 185, 73, 0.35);
+  color: var(--color-gold-soft);
+  background: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: rgba(233, 185, 73, 0.1);
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background-color: rgba(8, 6, 15, 0.62);
+  padding: 0.62rem 0.85rem;
+  color: #efe8da;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.field::placeholder {
+  color: rgba(169, 159, 196, 0.7);
+}
+
+.field:focus {
+  border-color: rgba(233, 185, 73, 0.62);
+  box-shadow: 0 0 0 3px rgba(233, 185, 73, 0.13);
+}
+
+select.field option {
+  background-color: #14102a;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 185, 73, 0.28);
+  background-color: rgba(233, 185, 73, 0.08);
+  color: var(--color-gold-soft);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.15rem 0.6rem;
+  letter-spacing: 0.03em;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table thead th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(169, 159, 196, 0.9);
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid rgba(233, 185, 73, 0.18);
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background-color: rgba(233, 185, 73, 0.045);
+}
+
+.rune-glow {
+  background-image: radial-gradient(circle at 50% 50%, rgba(233, 185, 73, 0.22), transparent 70%);
+}
