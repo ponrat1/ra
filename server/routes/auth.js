@@ -2,6 +2,7 @@ import { Router } from 'express'
 import bcrypt from 'bcryptjs'
 import { query } from '../db.js'
 import { signToken, setSessionCookie, clearSessionCookie, requireAuth } from '../lib/auth.js'
+import { createGameAccount } from '../rathena.js'
 
 const router = Router()
 
@@ -56,6 +57,21 @@ router.post('/register', async (req, res, next) => {
     )
 
     const account = inserted.rows[0]
+
+    // Mirror the account into the rAthena database so the player can enter the game
+    // with the same credentials right after signing up. A game-side problem must not
+    // break the website signup, so it is logged instead of thrown.
+    try {
+      const gameAccount = await createGameAccount({ username, password, email })
+      if (gameAccount.created) {
+        console.log(`[api] rAthena account ${gameAccount.accountId} created for "${username}"`)
+      } else {
+        console.warn(`[api] rAthena userid "${username}" already exists (account ${gameAccount.accountId}), left untouched`)
+      }
+    } catch (error) {
+      console.error(`[api] could not create the rAthena account for "${username}":`, error.message)
+    }
+
     setSessionCookie(res, signToken(account))
     return res.status(201).json({
       account: { ...publicAccount(account), characters: [] },

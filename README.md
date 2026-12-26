@@ -60,6 +60,7 @@ docker compose -f docker-compose.base44.yml logs -f ro-map       # log ของ
 | --- | --- |
 | `JWT_SECRET` | เซ็นคุกกี้ session (มาจาก `/run/base44/app.env`) |
 | `DATABASE_URL` | ตั้งค่าใน compose สำหรับ service `db` |
+| `RATHENA_DB_HOST` / `RATHENA_DB_PORT` / `RATHENA_DB_USER` / `RATHENA_DB_PASSWORD` / `RATHENA_DB_NAME` | การเชื่อมต่อไปยัง MariaDB ของตัวเกม (ค่าเริ่มต้นตรงกับ service `ro-db` ไม่ต้องตั้งก็ได้) |
 | `BASE44_PREVIEW_MODE` | `1` = โหมดพรีวิว เปิด polling ของ watcher และ host allowlist |
 | `BASE44_SANDBOX_HOST_DOMAIN` | ใช้ต่อท้าย wildcard ใน `vite.config.js` allowlist |
 
@@ -79,4 +80,6 @@ src/components/    Layout, UI primitives
 ## บัญชีทดสอบ
 
 ยังไม่มีบัญชีตัวอย่างในฐานข้อมูล — สมัครผ่านหน้า `/register` ได้เลย
-ระบบจะเข้าสู่ระบบให้ทันทีหลังสมัคร
+ระบบจะเข้าสู่ระบบให้ทันทีหลังสมัคร และสร้างบัญชีในตาราง `login` ของ MariaDB (ฐานข้อมูล
+ของตัวเกม) ให้ด้วย จึงใช้ชื่อผู้ใช้/รหัสผ่านเดียวกันเข้าเกมได้ทันที
+(รหัสผ่านเข้าเกมใช้ 24 ตัวอักษรแรก ตามข้อจำกัดของแพ็กเก็ต login)
