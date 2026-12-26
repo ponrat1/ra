@@ -43,11 +43,90 @@ docker compose -f docker-compose.base44.yml logs ro-map   | grep 'Map Server is 
 สิ่งที่ควรเห็น: `The login-server is ready`, `Connection of the char-server 'Midgard RO' accepted`,
 `Successfully loaded '1265' maps` และ `Map Server is now online` โดยไม่มี `[Error]`
 
+## ตั้งค่า clientinfo.xml ให้ไคลเอนต์ชี้มาที่เซิร์ฟเวอร์
+
+ไคลเอนต์ Ragnarok รู้ว่าจะต่อเข้าเซิร์ฟเวอร์ที่ไหนจากไฟล์ `clientinfo.xml` และระบุไว้
+**เฉพาะพอร์ต login (6900)** เท่านั้น — พอร์ต char (6121) และ map (5121) เซิร์ฟเวอร์
+เป็นคนส่งที่อยู่กลับมาให้ไคลเอนต์เองหลังล็อกอิน (ดูหัวข้อ 3 ด้านล่าง)
+
+### 1. วางไฟล์
+
+วางไฟล์ที่ `data/clientinfo.xml` ของโฟลเดอร์ไคลเอนต์ ถ้าไคลเอนต์อ่านจาก GRF
+ให้แพ็กกลับเข้า `data.grf`/`rdata.grf` ด้วย GRF Editor แล้วใช้เนื้อหานี้:
+
+```xml
+<?xml version="1.0" encoding="euc-kr"?>
+<clientinfo>
+	<desc>Midgard RO</desc>
+	<servicetype>korea</servicetype>
+	<servertype>primary</servertype>
+	<connection>
+		<display>Midgard RO</display>
+		<address>127.0.0.1</address>
+		<port>6900</port>
+		<version>20211103</version>
+		<langtype>0</langtype>
+		<registrationweb>http://localhost:3000</registrationweb>
+	</connection>
+</clientinfo>
+```
+
+บันทึกไฟล์เป็น **euc-kr/ANSI** ไม่ใช่ UTF-8 ถ้าในไฟล์มีชื่อภาษาไทย/เกาหลี
+
+### 2. ค่าที่ต้องตรงกับเซิร์ฟเวอร์
+
+| ใน clientinfo.xml | ต้องตรงกับ | ค่าที่ใช้อยู่ |
+| --- | --- | --- |
+| `<address>` | host/IP ที่ผู้เล่นต่อถึงพอร์ต 6900 ได้ | `127.0.0.1` = เล่นเครื่องเดียวกับ Docker, ไม่งั้นใส่ IP/โดเมนของเครื่องที่รัน |
+| `<port>` | `login_port` ใน `ragnarok/conf/import/login_conf.txt` | `6900` |
+| `<version>` | `PACKETVER` ของ rAthena (`src/config/packets.hpp`) | `20211103` |
+
+- ตัว exe ของไคลเอนต์ต้องเป็นรุ่น **2021-11-03 (Renewal)** ให้ตรงกับ `PACKETVER`
+  ที่คอมไพล์ไว้ ถ้าใช้ไคลเอนต์วันอื่นต้องแก้ `PACKETVER` แล้ว build ใหม่
+- ไม่ต้องลงทะเบียน hash ของ exe เพราะ `client_hash_check: off` อยู่ใน `login_conf.txt`
+- `<langtype>` ใส่ `0` ตามค่าที่ไคลเอนต์ส่วนใหญ่ตั้งมา (ถ้าใช้ไคลเอนต์แปลไทยให้คงค่าเดิมของแพ็กนั้น)
+
+### 3. พอร์ต 6121 / 5121 ไม่ได้อยู่ใน clientinfo.xml
+
+หลังล็อกอิน login-server จะส่งที่อยู่ char-server ให้ไคลเอนต์ แล้ว char-server
+ส่งที่อยู่ map-server ให้ต่อ ค่าเหล่านี้มาจาก conf ของเซิร์ฟเวอร์ ไม่ใช่ clientinfo.xml:
+
+| พอร์ต | ใครส่งให้ไคลเอนต์ | ตั้งที่ |
+| --- | --- | --- |
+| 6900 | ไคลเอนต์อ่านเอง | `<port>` ใน clientinfo.xml |
+| 6121 | login-server ส่ง `char_ip` / `char_port` | `char_conf.txt` |
+| 5121 | char-server ส่ง `map_ip` / `map_port` | `map_conf.txt` |
+
+ตอนนี้ตั้ง `char_ip: ro-char` และ `map_ip: ro-map` ซึ่งเป็นชื่อ service ใน Docker
+rAthena จะแปลงเป็น IP ภายใน (log แสดง `Character server IP address : ro-char -> 172.18.0.7`
+และ `Map Server IP Address : 'ro-map' -> '172.18.0.8'`) ผู้เล่นนอกเครือข่าย Docker
+จึงต่อพอร์ต 6121/5121 ไม่ได้ ถ้าจะเปิดให้ผู้เล่นจริง ให้เปลี่ยน **เฉพาะค่าที่โฆษณาให้ไคลเอนต์**
+เป็น IP/โดเมนที่ผู้เล่นต่อถึง:
+
+```bash
+# ragnarok/conf/import/char_conf.txt
+char_ip: <IP หรือโดเมนสาธารณะ>
+
+# ragnarok/conf/import/map_conf.txt
+map_ip: <IP หรือโดเมนสาธารณะ>
+# char_ip ในไฟล์นี้คือทางที่ map-server ต่อเข้า char-server ให้คงเป็น ro-char ไว้
+```
+
+แล้ว `docker compose -f docker-compose.base44.yml restart ro-char ro-map`
+พร้อมเปิด/forward TCP 6900, 6121, 5121 ให้ถึงเครื่องที่รัน Docker
+(พรีวิวของ Base44 เป็น HTTP proxy ที่พอร์ต 3000 เท่านั้น จึงพาผู้เล่นเข้าเกมไม่ได้)
+
+### 4. ทดสอบเข้าเกมในเครื่องตัวเอง
+
+1. รันทั้ง stack บนเครื่องตัวเอง: `docker compose -f docker-compose.base44.yml up -d`
+2. ใส่ `127.0.0.1` ใน `<address>` แล้วเปิดไคลเอนต์ เลือกเซิร์ฟเวอร์ "Midgard RO"
+3. ต้องมีบัญชีในตาราง `login` ของ MariaDB ก่อน (ดูข้อ 3 ในหัวข้อถัดไป) ไม่งั้นจะค้างที่หน้าล็อกอิน
+
 ## สิ่งที่ยังต้องมีก่อนให้ผู้เล่นเข้าเกมได้จริง
 
 1. **ไฟล์ไคลเอนต์** — rAthena ไม่มีตัวเกมให้ (เป็นลิขสิทธิ์ของ Gravity) ต้องใช้
-   Ragnarok client + `data.grf`/`rdata.grf` ของตัวเอง แล้วแก้ `clientinfo.xml`
-   ให้ชี้มาที่ IP เซิร์ฟเวอร์ พอร์ต 6900 (login) / 6121 (char) / 5121 (map)
+   Ragnarok client + `data.grf`/`rdata.grf` ของตัวเอง แล้วตั้ง `clientinfo.xml`
+   ตามหัวข้อ «ตั้งค่า clientinfo.xml ให้ไคลเอนต์ชี้มาที่เซิร์ฟเวอร์» ด้านบน
 2. **เปิดพอร์ต TCP 6900, 6121, 5121** สู่อินเทอร์เน็ต — พรีวิวของ Base44 เป็น HTTP
    proxy ที่พอร์ต 3000 เท่านั้น จึงพาผู้เล่นเข้าเกมผ่านเบราว์เซอร์ไม่ได้
 3. **บัญชีผู้เล่น** — สมัครจากเว็บพอร์ทัลจะเก็บใน PostgreSQL ซึ่งเป็นคนละฐานกับตัวเกม
