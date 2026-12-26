@@ -3,8 +3,10 @@
 เว็บพอร์ทัลสำหรับเซิร์ฟเวอร์ Ragnarok Online: หน้าแรก/ข้อมูลเซิร์ฟเวอร์, สมัครสมาชิกและเข้าสู่ระบบ,
 สร้างตัวละคร, อันดับผู้เล่น, ฐานข้อมูลไอเทม–มอนสเตอร์ และหน้าดาวน์โหลดตัวเกม
 
-> หมายเหตุ: รีโปนี้เป็น **เว็บไซต์ของเซิร์ฟเวอร์** ไม่ใช่ตัวเกมเซิร์ฟเวอร์ (rAthena/Hercules)
-> ซึ่งต้องรันบนเครื่อง Windows/Linux พร้อมไฟล์ไคลเอนต์แยกต่างหาก
+รีโปนี้มีสองส่วน:
+
+1. **เว็บพอร์ทัล** — React + Express + PostgreSQL (พอร์ต 3000)
+2. **ตัวเกมเซิร์ฟเวอร์จริง** — rAthena + MariaDB (login/char/map server) ดูที่ [`ragnarok/README.md`](ragnarok/README.md)
 
 ## Stack
 
@@ -13,6 +15,8 @@
 | Frontend | React 18 + Vite + Tailwind CSS 4 (พอร์ต 3000) |
 | Backend | Node 22 + Express + JWT cookie session (พอร์ต 4000, ภายในเท่านั้น) |
 | Database | PostgreSQL 16 |
+| Game server | rAthena (commit `1c33058`) — login 6900 / char 6121 / map 5121 |
+| Game database | MariaDB 10.11 |
 
 เบราว์เซอร์คุยกับ Vite เพียงจุดเดียว แล้ว Vite proxy `/api` ไปยัง Express
 (จึงใช้คุกกี้ session แบบ same-origin ได้โดยไม่ต้องตั้ง CORS)
@@ -32,6 +36,23 @@ docker compose -f docker-compose.base44.yml ps
 docker compose -f docker-compose.base44.yml logs -f api web
 docker compose -f docker-compose.base44.yml restart api   # หลังแก้โค้ดฝั่ง server
 ```
+
+## ตัวเกมเซิร์ฟเวอร์ (rAthena)
+
+คำสั่งเดียวกันเปิดทั้งเว็บและตัวเกม:
+
+```bash
+docker compose -f docker-compose.base44.yml up -d --build
+```
+
+ครั้งแรกจะคอมไพล์ rAthena จาก source ใน image (ประมาณ 15–20 นาที) หลังจากนั้นใช้ cache
+
+```bash
+docker compose -f docker-compose.base44.yml ps | grep ro-        # สถานะเกมเซิร์ฟเวอร์
+docker compose -f docker-compose.base44.yml logs -f ro-map       # log ของ map-server
+```
+
+รายละเอียดการตั้งค่า (พอร์ต, อัตราดรอป/EXP, การเชื่อม SQL) อยู่ใน [`ragnarok/README.md`](ragnarok/README.md)
 
 ## Environment variables
 

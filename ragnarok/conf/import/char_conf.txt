@@ -1,0 +1,11 @@
+// Character server overrides (Midgard RO)
+
+server_name: Midgard RO
+
+// Where the char-server finds the login-server (Docker service name).
+login_ip: ro-login
+login_port: 6900
+
+// Advertised to clients and used by the map-server.
+char_ip: ro-char
+char_port: 6121

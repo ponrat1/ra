@@ -1,0 +1,10 @@
+// Login server overrides (Midgard RO)
+// Only settings that differ from conf/login_athena.conf belong here.
+
+login_port: 6900
+
+// Accounts are created on the website, not with name_M/_F suffixes in the client.
+new_account: no
+
+// The sandbox has no client yet, so the MD5 client-hash check stays off.
+client_hash_check: off
