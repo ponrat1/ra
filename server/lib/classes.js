@@ -1,0 +1,16 @@
+export const JOB_CLASSES = [
+  'Novice',
+  'Lord Knight',
+  'Paladin',
+  'Sniper',
+  'Clown',
+  'High Priest',
+  'Champion',
+  'Assassin Cross',
+  'Stalker',
+  'Whitesmith',
+  'Creator',
+  'High Wizard',
+  'Professor',
+  'Gypsy',
+]

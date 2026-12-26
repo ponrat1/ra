@@ -1,0 +1,29 @@
+{
+  "name": "midgard-ro-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Midgard — Ragnarok Online server portal (website, account system, rankings, item/monster database)",
+  "scripts": {
+    "dev:api": "node --watch server/index.js",
+    "dev:web": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "seed": "node server/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "cookie-parser": "1.4.7",
+    "express": "4.22.3",
+    "jsonwebtoken": "9.0.3",
+    "lucide-react": "0.468.0",
+    "pg": "8.23.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "4.7.0",
+    "tailwindcss": "4.3.5",
+    "vite": "6.4.6"
+  }
+}
