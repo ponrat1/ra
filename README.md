@@ -10,6 +10,11 @@
 - ดันเจี้ยน 100 ชั้น (ตาราง 7 วัน + การ์ดบอส Custom 4 ใบ)
 - ตู้สุ่ม Hotweek และ OCP EEG 1–5 พร้อมอัตราดรอปและรายการไอเทม
 
+## คอนฟิกเซิร์ฟเวอร์ rAthena
+
+ชุดคอนฟิกสำหรับวางทับใน rAthena server อยู่ที่ `rathena/` (conf/import, groups, maps_athena, db/import/pet_db)
+รายละเอียดการใช้งานและกติกาที่คอนฟิกได้/ยังต้องทำเป็น custom ดูที่ `rathena/README.md`
+
 ## รันในเครื่อง
 
 ```bash
